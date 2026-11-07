@@ -1,0 +1,1 @@
+@extends('layouts.app') @section('title',$heading) @section('content')<h3 class="page-title">{{ $heading }}</h3><div class="row g-3">@foreach($items as $item)<div class="col-md-6"><div class="panel"><h5>{{ $item->title }}</h5><p>{{ $item->description??$item->content }}</p></div></div>@endforeach</div>{{ $items->links() }}@endsection

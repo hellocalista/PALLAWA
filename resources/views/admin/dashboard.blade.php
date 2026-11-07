@@ -1,0 +1,12 @@
+@extends('layouts.app')
+@section('title','Dashboard Admin')
+@section('topbar','Ikhtisar dan kontrol platform')
+@section('content')
+<div class="page-heading"><div><div class="eyebrow">PUSAT KENDALI PALLAWA</div><h1 class="page-title">Dashboard Administrator</h1><p class="page-subtitle">Pantau aktivitas platform dan kelola ekosistem pekerja.</p></div><span class="badge text-bg-light border px-3 py-2"><i class="fa-regular fa-calendar me-1"></i>{{ now()->translatedFormat('d F Y') }}</span></div>
+<div class="row g-3 mb-4">
+@foreach([['Total pengguna',$users,'fa-users','Seluruh akun terdaftar'],['Perusahaan',$companies,'fa-building','Akun perusahaan'],['Total lowongan',$vacancies,'fa-briefcase','Lowongan dalam sistem'],['Menunggu verifikasi',$pending,'fa-shield-halved','Pengajuan perlu ditinjau']] as [$label,$value,$icon,$note])
+<div class="col-xl-3 col-md-6"><div class="stat-card"><div class="stat-top"><span class="stat-label">{{ $label }}</span><span class="stat-icon"><i class="fa-solid {{ $icon }}"></i></span></div><h2 class="stat-value">{{ number_format($value) }}</h2><div class="stat-note">{{ $note }}</div></div></div>
+@endforeach
+</div>
+<div class="panel"><div class="mb-3"><h3 class="panel-title">Akses pengelolaan</h3><p class="panel-subtitle">Pilih modul yang ingin Anda kelola.</p></div><div class="row g-3"><div class="col-md-4"><a href="{{ route('admin.users') }}" class="text-decoration-none"><div class="p-3 rounded-3 h-100" style="background:#F5F8FC"><span class="stat-icon mb-3"><i class="fa-solid fa-users-gear"></i></span><strong class="d-block text-dark">Manajemen pengguna</strong><small class="text-muted">Aktifkan atau nonaktifkan akun.</small></div></a></div><div class="col-md-4"><a href="{{ route('admin.companies') }}" class="text-decoration-none"><div class="p-3 rounded-3 h-100" style="background:#F5F8FC"><span class="stat-icon mb-3"><i class="fa-solid fa-building-circle-check"></i></span><strong class="d-block text-dark">Verifikasi perusahaan</strong><small class="text-muted">Tinjau pengajuan verifikasi.</small></div></a></div><div class="col-md-4"><a href="{{ route('admin.vacancies.index') }}" class="text-decoration-none"><div class="p-3 rounded-3 h-100" style="background:#F5F8FC"><span class="stat-icon mb-3"><i class="fa-solid fa-briefcase"></i></span><strong class="d-block text-dark">Lowongan global</strong><small class="text-muted">Kelola lowongan platform.</small></div></a></div></div></div>
+@endsection

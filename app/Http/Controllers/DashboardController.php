@@ -1,0 +1,4 @@
+<?php
+namespace App\Http\Controllers;
+use App\Models\{User,JobVacancy,JobApplication,CompanyProfile,WorkHistory};
+class DashboardController extends Controller { public function index(){ $u=auth()->user(); if($u->role==='admin')return redirect()->route('admin.dashboard'); if($u->role==='company')return view('dashboard.company',['vacancies'=>$u->jobVacancies()->count(),'applicants'=>JobApplication::whereHas('vacancy',fn($q)=>$q->where('company_id',$u->id))->count()]); $balance=$u->transactions()->sum('amount');$withdraw=$u->transactions()->where('type','withdraw')->sum('amount');$balance-=$withdraw;return view('dashboard.worker',['balance'=>$balance,'target'=>$u->workerProfile?->savings_target??0,'applications'=>$u->applications()->count(),'pending'=>$u->applications()->where('status','pending')->count()]); } }
