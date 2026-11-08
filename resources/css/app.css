@@ -29,3 +29,22 @@
 .application-status-form .btn{flex:0 0 auto;min-width:76px}
 .vacancy-item:last-child{border-bottom:0!important}
 @media(max-width:520px){.application-status-form{min-width:0;flex-wrap:wrap}.application-status-select{flex:1 1 150px}}
+
+.profile-photo-preview {
+    width: 75px !important;
+    height: 75px !important;
+    min-width: 75px !important;
+    min-height: 75px !important;
+    max-width: 75px !important;
+    max-height: 75px !important;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.profile-photo-preview img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    display: block;
+}
