@@ -105,11 +105,27 @@ class CompanyController extends Controller
         return back()->with('success','Status lamaran diperbarui. Kuota lowongan diperiksa otomatis.');
     }
 
-    public function workers()
-    {
-        $workers = User::where('role','worker')->with('workerProfile')->latest()->paginate(15);
-        return view('company.workers',compact('workers'));
-    }
+    
+public function workers()
+{
+    $companyId = auth()->id();
+
+    $workers = User::where('role', 'worker')
+        ->whereExists(function ($query) use ($companyId) {
+            $query->select(DB::raw(1))
+                ->from('job_applications')
+                ->join('job_vacancies', 'job_applications.vacancy_id', '=', 'job_vacancies.id')
+                ->whereColumn('job_applications.worker_id', 'users.id')
+                ->where('job_applications.status', 'accepted')
+                ->where('job_vacancies.company_id', $companyId);
+        })
+        ->with('workerProfile')
+        ->latest()
+        ->paginate(15);
+
+    return view('company.workers', compact('workers'));
+}
+
 
     public function storeWorker(Request $r)
     {
