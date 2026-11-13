@@ -46,9 +46,11 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::put('/skills/{id}', [WorkerController::class, 'update'])->defaults('kind', 'skill')->name('skills.update');
         Route::delete('/skills/{id}', [WorkerController::class, 'destroy'])->name('skills.destroy');
 
+        // DOKUMEN PEKERJA
         Route::get('/documents', [WorkerController::class, 'documents'])->name('documents.index');
         Route::post('/documents', [WorkerController::class, 'uploadDocument'])->name('documents.store');
         Route::delete('/documents/{id}', [WorkerController::class, 'destroy'])->name('documents.destroy');
+        Route::get('/documents/{id}/download', [WorkerController::class, 'downloadDocument'])->name('documents.download');
 
         Route::get('/savings', [WorkerController::class, 'savings'])->name('savings');
         Route::post('/savings', [WorkerController::class, 'transaction'])->name('savings.transaction');
@@ -76,8 +78,10 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::resource('vacancies', CompanyController::class)
             ->only(['index', 'store', 'update', 'destroy']);
 
+        // LAMARAN PEKERJA
         Route::get('/applications', [CompanyController::class, 'applications'])->name('applications');
         Route::patch('/applications/{application}', [CompanyController::class, 'updateApplication'])->name('applications.update');
+        Route::get('/applications/{application}/cv', [CompanyController::class, 'downloadApplicantCv'])->name('applications.cv');
 
         Route::get('/workers', [CompanyController::class, 'workers'])->name('workers');
         Route::post('/workers', [CompanyController::class, 'storeWorker'])->name('workers.store');
